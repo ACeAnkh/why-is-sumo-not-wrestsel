@@ -1,0 +1,10 @@
+# Single source of truth. Changing a value that affects KPIs => re-run ALL arms.
+signal: {yellow_s: 3, min_green_s: 10, max_green_s: 60, decision_dt_s: 5, fixed_green_s: 30}   # fixed_green: re-tune on validation seeds, then record here
+sim: {horizon_s: 3600, hard_end_s: 7200, measure_from_s: 300, measure_to_s: 3300, teleport: -1}
+seeds: {train: [0, 8999], validation: [9000, 9004], test: [100000, 100009]}
+occupancy_assumed: {passenger: 1.5, bus: 30.0, ambulance: 3.0}     # ASSUMPTIONS - cite or replace
+sensing: {window_m: 80, miss_prob: 0.05, queue_noise_sd: 1.0, latency_steps: 1,
+          amb_detect_prob: {within_100m: 0.9, within_150m: 0.5}, amb_false_pos_per_min_per_approach: 0.002}
+evp: {max_hold_s: 30, clearance_margin_s: 3, headway_s_per_veh: 2, max_grants_per_junction_per_hour: 6, starvation_cap_s: 120}
+tiers: {valid_lane_frac_t1: 0.70, flatline_lanes_t1: 3, dead_lane_frac_t2: 0.50, healthy_cycles_to_recover: 3, min_dwell_cycles: 2}
+hypotheses_frozen_on: null     # fill with date + thresholds on 28 Nov

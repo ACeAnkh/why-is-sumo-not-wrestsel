@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "results/replays/index.json - the ONLY way the viewer finds replays",
+  "type": "object",
+  "required": [
+    "version",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scenario",
+          "arm",
+          "seed",
+          "variant",
+          "path",
+          "median_seed_of"
+        ],
+        "properties": {
+          "scenario": {
+            "type": "string"
+          },
+          "arm": {
+            "type": "string",
+            "pattern": "^A[0-7]_[a-z0-9_]+$"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "variant": {
+            "type": "string",
+            "description": "base | amb_entry_<0..3> | fault_<type> | override_hold_fixed"
+          },
+          "path": {
+            "type": "string",
+            "description": "repo-relative path to replay.json.gz"
+          },
+          "median_seed_of": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "seeds the median was picked from; viewer prints this on screen"
+          }
+        }
+      }
+    }
+  }
+}

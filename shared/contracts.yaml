@@ -1,0 +1,88 @@
+# Machine-readable integration contract. Human-readable twin: shared/INTERFACES.md.
+# Read by skills/wfeo-align/scripts/align_check.py (`make align`). Changing this file = shared change (needs a shared/CHANGES.md entry).
+version: 1
+
+gates:                       # date = end of that day (UTC). Artifacts are "due" on/after their date.
+  G0: 2026-11-25
+  G1: 2026-11-28
+  G2: 2026-12-03
+  G3: 2026-12-07
+  FREEZE: 2026-12-10
+  UPLOAD: 2026-12-11
+
+scenarios:
+  test: [normal_peak, tidal_surge, multi_emergency, oversat]
+  ood:  [ood_heavy_turns, grid4x4]          # Should
+test_seeds: [100000, 100009]                 # inclusive; must equal configs/params.yaml seeds.test
+
+arms:                        # canonical directory names under results/runs/<scenario>/<seed>/<arm>/
+  A0_fixed:              {producer: M1, needs_ppo: false}
+  A1_actuated:           {producer: M1, needs_ppo: false}
+  A2_maxpressure:        {producer: M1, needs_ppo: false}
+  A3_ppo:                {producer: M2, needs_ppo: true}
+  A4_fixed_evp:          {producer: M1, needs_ppo: false}
+  A5_maxpressure_evp:    {producer: M1, needs_ppo: false}
+  A6_ppo_evp:            {producer: M2, needs_ppo: true}      # headline
+  A7_faults_tiers_on:    {producer: M1, needs_ppo: true}      # M1 runs it with M2's exported policy
+  A7_faults_tiers_off:   {producer: M1, needs_ppo: true}
+
+kpi_required:                # keys in every kpis.json (from metrics.py + provenance)
+  from_G1: [n_measured, n_unfinished, avg_wait_s, person_wait_s, p95_wait_s, max_wait_s, worst_approach_avg_wait_s,
+            avg_depart_delay_s, throughput_veh_h, co2_g_per_veh_km, controller, seed]
+  from_G2: [params_sha, git_hash, sensing]        # provenance: lets align_check prove every arm used the same config
+
+run_files:                   # inside every results/runs/<scenario>/<seed>/<arm>/
+  required_from_G1: [tripinfo.xml, kpis.json]
+  required_from_G2: [invariants.json]             # {"violations": int, "checked": [...]}; violations must be 0
+
+ownership:                   # who may edit what without a CHANGES.md entry (used by `align_check.py --as Mx`)
+  M1: ["member1_sim_shield/**", "results/routes/**", "results/tables/**", "results/replays/**", "shared/network_geometry.json",
+       "shared/status/M1.md", "results/figures/m1_*",
+       "results/runs/*/*/A0_fixed/**", "results/runs/*/*/A1_actuated/**", "results/runs/*/*/A2_maxpressure/**",
+       "results/runs/*/*/A4_fixed_evp/**", "results/runs/*/*/A5_maxpressure_evp/**", "results/runs/*/*/A7_*/**"]
+  M2: ["member2_rl/**", "results/training_history.csv", "shared/status/M2.md", "results/figures/m2_*", "results/tables/latency.json",
+       "results/runs/*/*/A3_ppo/**", "results/runs/*/*/A6_ppo_evp/**"]
+  M3: ["member3_web_writing/**", "shared/status/M3.md"]
+  shared_needs_changes_entry: ["configs/**", "shared/*.json", "shared/contracts.yaml", "shared/INTERFACES.md", "docs/**", "MAIN_PROMPT.md",
+       "AGENTS.md", "README.md", "skills/**", "Makefile", "requirements.txt", "pytest.ini"]
+
+lock:                        # `make lock` hashes these at Gate 1; any later change is flagged until approved in CHANGES.md
+  files: [configs/params.yaml, member1_sim_shield/sumo_env/metrics.py, docs/05_EVAL_PROTOCOL.md, shared/telemetry_schema.json]
+  params_ignore_keys: [hypotheses_frozen_on]
+
+# ---- artifacts: one row per handoff -----------------------------------------------------------------
+# check: exists | nonempty | json_schema:<schema file> | params_keys | arms_matrix | invariants_clean | cost_model | status_fresh
+artifacts:
+  - {id: params,            path: configs/params.yaml,                                   producer: M1, consumers: [M2, M3], due: G0,          check: params_keys}
+  - {id: requirements_doc,  path: member3_web_writing/submission/REQUIREMENTS.md,         producer: M3, consumers: [M1, M2], due: 2026-11-26,  check: nonempty}
+  - {id: net_2x2,           path: member1_sim_shield/sumo_env/grid2x2.net.xml,            producer: M1, consumers: [M2, M3], due: G1,          check: exists}
+  - {id: baseline_runs,     path: "results/runs/{scenario}/{seed}/{arm}/",                producer: M1, consumers: [M2, M3], due: G1,          check: arms_matrix, arms: [A0_fixed, A1_actuated, A2_maxpressure], scenarios: test, seeds: test, stage: G1}
+  - {id: summary_table,     path: results/tables/summary.md,                              producer: M1, consumers: [M2, M3], due: G1,          check: nonempty}
+  - {id: telemetry_schema,  path: shared/telemetry_schema.json,                           producer: M1, consumers: [M3],     due: G1,          check: "json_schema:__metaschema__"}
+  - {id: geometry,          path: shared/network_geometry.json,                           producer: M1, consumers: [M3],     due: G1,          check: "json_schema:shared/network_geometry.schema.json"}
+  - {id: replay_index,      path: results/replays/index.json,                             producer: M1, consumers: [M3],     due: G1,          check: "json_schema:shared/replay_index.schema.json"}
+  - {id: sensing_api,       path: member1_sim_shield/shield/sensing.py,                   producer: M1, consumers: [M2],     due: 2026-11-29,  check: nonempty}
+  - {id: faults_api,        path: member1_sim_shield/shield/faults.py,                    producer: M1, consumers: [M2],     due: 2026-11-29,  check: nonempty}
+  - {id: invariants_api,    path: member1_sim_shield/shield/invariants.py,                producer: M1, consumers: [M2, M3], due: 2026-11-30,  check: nonempty}
+  - {id: evp_api,           path: member1_sim_shield/shield/evp.py,                       producer: M1, consumers: [M2],     due: 2026-11-30,  check: nonempty}
+  - {id: invariant_tests,   path: member1_sim_shield/tests/test_invariants.py,            producer: M1, consumers: [M2],     due: 2026-11-30,  check: nonempty}
+  - {id: tier_api,          path: member1_sim_shield/shield/tier_supervisor.py,           producer: M1, consumers: [M2],     due: 2026-12-01,  check: nonempty}
+  - {id: env_wrapper,       path: member2_rl/rl_engine/env_wrapper.py,                    producer: M2, consumers: [M1],     due: 2026-11-28,  check: nonempty}
+  - {id: training_history,  path: results/training_history.csv,                           producer: M2, consumers: [M3],     due: G2,          check: nonempty}
+  - {id: policy_export,     path: member2_rl/rl_engine/models/policy.onnx,                producer: M2, consumers: [M1, M3], due: G2,          check: nonempty}
+  - {id: policy_meta,       path: member2_rl/rl_engine/models/policy_meta.json,           producer: M2, consumers: [M1, M3], due: G2,          check: nonempty}
+  - {id: ablation_runs,     path: "results/runs/{scenario}/{seed}/{arm}/",                producer: "M1+M2", consumers: [M3],   due: G2,          check: arms_matrix, arms: [A0_fixed, A1_actuated, A2_maxpressure, A3_ppo, A4_fixed_evp, A5_maxpressure_evp, A6_ppo_evp], scenarios: test, seeds: test, stage: G2}
+  - {id: invariants_clean,  path: "results/runs/*/*/*/invariants.json",                   producer: "M1+M2", consumers: [M3],   due: G2,          check: invariants_clean}
+  - {id: fault_runs,        path: "results/runs/{scenario}/{seed}/{arm}/",                producer: M1, consumers: [M3],     due: G3,          check: arms_matrix, arms: [A7_faults_tiers_on, A7_faults_tiers_off], scenarios: [normal_peak], seeds: test, stage: G3}
+  - {id: latency,           path: results/tables/latency.json,                            producer: M2, consumers: [M3],     due: G3,          check: nonempty}
+  - {id: equity_table,      path: results/tables/equity.md,                               producer: M1, consumers: [M3],     due: G3,          check: nonempty}
+  - {id: dashboard_build,   path: member3_web_writing/web_dashboard/dist/index.html,      producer: M3, consumers: [M1, M2], due: G3,          check: nonempty}
+  - {id: technical_design,  path: member3_web_writing/submission/technical_design.md,     producer: M3, consumers: [M1, M2], due: G3,          check: nonempty}
+  - {id: feasibility,       path: member3_web_writing/submission/feasibility_study.md,    producer: M3, consumers: [M1, M2], due: G3,          check: nonempty}
+  - {id: cost_model,        path: member3_web_writing/submission/cost_model.csv,          producer: M3, consumers: [M1, M2], due: G3,          check: cost_model}
+  - {id: written_submission,path: member3_web_writing/submission/written_submission.md,   producer: M3, consumers: [M1, M2], due: FREEZE,      check: nonempty}
+  - {id: team_photo,        path: "member3_web_writing/submission/team_photo.*",          producer: M3, consumers: [],       due: FREEZE,      check: nonempty}
+  - {id: video,             path: "member3_web_writing/submission/video/final.*",          producer: M3, consumers: [],       due: FREEZE,      check: nonempty}
+  - {id: status_M1,         path: shared/status/M1.md,                                    producer: M1, consumers: [M2, M3], due: G0,          check: status_fresh}
+  - {id: status_M2,         path: shared/status/M2.md,                                    producer: M2, consumers: [M1, M3], due: G0,          check: status_fresh}
+  - {id: status_M3,         path: shared/status/M3.md,                                    producer: M3, consumers: [M1, M2], due: G0,          check: status_fresh}

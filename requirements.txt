@@ -1,0 +1,14 @@
+eclipse-sumo
+traci
+sumolib
+numpy
+pandas
+pyyaml
+pytest
+jsonschema
+# RL stack: install on Day 1, run the smoke test, THEN pin exact versions here (pip freeze > requirements.lock)
+# sumo-rl
+# stable-baselines3
+# supersuit
+# pettingzoo
+# gymnasium

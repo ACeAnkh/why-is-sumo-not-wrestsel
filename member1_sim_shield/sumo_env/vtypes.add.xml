@@ -1,0 +1,6 @@
+<additional>
+  <!-- persons = assumed occupancy used ONLY for person-weighted KPIs; document the source in the paper -->
+  <vType id="passenger" vClass="passenger" emissionClass="HBEFA3/PC_G_EU4" length="4.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89"><param key="persons" value="1.5"/></vType>
+  <vType id="bus" vClass="bus" emissionClass="HBEFA3/Bus" length="12" accel="1.2" decel="4.0" sigma="0.5" maxSpeed="13.89"><param key="persons" value="30"/></vType>
+  <vType id="ambulance" vClass="emergency" emissionClass="HBEFA3/PC_G_EU4" length="6" accel="3.0" decel="4.5" speedFactor="1.2" guiShape="emergency"><param key="persons" value="3"/></vType>
+</additional>

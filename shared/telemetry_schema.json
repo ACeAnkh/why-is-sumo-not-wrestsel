@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GreenWave replay file (replay.json.gz)",
+  "type": "object",
+  "required": [
+    "header",
+    "frames"
+  ],
+  "properties": {
+    "header": {
+      "type": "object",
+      "required": [
+        "version",
+        "scenario",
+        "seed",
+        "arm",
+        "net",
+        "dt_s",
+        "type_codes"
+      ],
+      "properties": {
+        "version": {
+          "const": 2
+        },
+        "scenario": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "arm": {
+          "type": "string",
+          "pattern": "^A[0-7]_[a-z0-9_]+$",
+          "description": "canonical arm id, see shared/contracts.yaml arms (e.g. A0_fixed, A6_ppo_evp)"
+        },
+        "net": {
+          "type": "string"
+        },
+        "dt_s": {
+          "const": 1
+        },
+        "type_codes": {
+          "const": {
+            "0": "passenger",
+            "1": "bus",
+            "2": "ambulance"
+          }
+        },
+        "median_seed_of": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "seeds the replay was chosen from"
+        },
+        "label": {
+          "const": "SIMULATION"
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "tls",
+          "veh",
+          "kpi"
+        ],
+        "properties": {
+          "t": {
+            "type": "number"
+          },
+          "tier": {
+            "enum": [
+              "T0_PPO",
+              "T1_MAXPRESSURE",
+              "T2_FIXED"
+            ]
+          },
+          "evp": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "junction ids with an active EVP grant"
+          },
+          "tls": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "integer"
+                },
+                "t_in_phase": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "veh": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "description": "[id_index, type_code, x, y, angle_deg, speed_mps]",
+              "minItems": 6,
+              "maxItems": 6
+            }
+          },
+          "kpi": {
+            "type": "object",
+            "properties": {
+              "avg_wait_s": {
+                "type": "number"
+              },
+              "person_wait_s": {
+                "type": "number"
+              },
+              "amb_timeloss_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "co2_g_per_veh_km": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p95_wait_s": {
+                "type": "number"
+              },
+              "worst_approach_wait_s": {
+                "type": "number"
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "audit-log lines shown in the operator console"
+          }
+        }
+      }
+    },
+    "vehicle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "index -> SUMO id, so frames use small integers"
+    }
+  },
+  "network_geometry.json": "{bounds:[xmin,ymin,xmax,ymax], junctions:{id:[x,y]}, edges:{id:{shape:[[x,y]..], lanes:n}}} - exported by M1 from the .net.xml",
+  "$comment": "Contract I-5 (shared/INTERFACES.md). Producer: M1 recorder. Consumer: M3 viewer. Frozen at Gate 1 (28 Nov); changes need a shared/CHANGES.md entry approved by M1+M3."
+}
