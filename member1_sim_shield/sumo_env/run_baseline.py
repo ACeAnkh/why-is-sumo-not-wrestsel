@@ -24,6 +24,46 @@ MEASURE_TO_S = PARAMS["sim"]["measure_to_s"]
 TELEPORT = PARAMS["sim"]["teleport"]
 
 
+class Actuated:
+    def __init__(self, tl):
+        self.tl = tl
+        logic = traci.trafficlight.getAllProgramLogics(tl)[0]
+        self.states = [p.state for p in logic.phases]
+        self.green = [i for i, s in enumerate(self.states) if "G" in s or "g" in s]
+        self.links = traci.trafficlight.getControlledLinks(tl)
+        self.cur = self.green[0]; self.t_phase = 0; self.yellow_until = None; self.next_g = None
+        traci.trafficlight.setPhase(tl, self.cur); traci.trafficlight.setPhaseDuration(tl, 9999)
+    def incoming_lanes(self, gi):
+        lanes = []
+        for k, ch in enumerate(self.states[gi]):
+            if ch in "Gg" and self.links[k]:
+                i, _, _ = self.links[k][0]
+                lanes.append(i)
+        return lanes
+    def has_traffic(self, gi):
+        for lane in self.incoming_lanes(gi):
+            if traci.lane.getLastStepVehicleNumber(lane) > 0:
+                return True
+        return False
+    def step(self, t):
+        if self.yellow_until is not None:
+            if t >= self.yellow_until:
+                self.cur = self.next_g; self.t_phase = 0; self.yellow_until = None
+                traci.trafficlight.setPhase(self.tl, self.cur); traci.trafficlight.setPhaseDuration(self.tl, 9999)
+            return
+        self.t_phase += 1
+        if self.t_phase < MIN_G: return
+        if self.t_phase < MAX_G and self.has_traffic(self.cur):
+            return
+        # switch
+        others = [g for g in self.green if g != self.cur]
+        self.next_g = others[0] if others else self.cur
+        if self.next_g == self.cur:
+            return
+        self.yellow_until = t + YELLOW
+        traci.trafficlight.setPhase(self.tl, self.cur + 1); traci.trafficlight.setPhaseDuration(self.tl, YELLOW)
+
+
 class MaxPressure:
     def __init__(self, tl):
         self.tl = tl
@@ -88,6 +128,8 @@ def main():
             lg = traci.trafficlight.getAllProgramLogics(tl)[0]
             for p in lg.phases: p.duration = green if ("G" in p.state or "g" in p.state) else YELLOW
             traci.trafficlight.setProgramLogic(tl, lg)
+    elif a.controller == "actuated":
+        ctrl = {tl: Actuated(tl) for tl in tls}
     elif a.controller == "maxpressure":
         ctrl = {tl: MaxPressure(tl) for tl in tls}
     t = 0
