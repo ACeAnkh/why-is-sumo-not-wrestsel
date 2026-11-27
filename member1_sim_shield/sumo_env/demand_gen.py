@@ -30,7 +30,7 @@ def build(net, scenario, seed, scale, n_amb, out, horizon=3600):
     rnd = random.Random(seed)
     ents, exits = border_edges(net)
     ns = [e for e in ents if side(e) in ("top", "bottom")]; ew = [e for e in ents if side(e) in ("left", "right")]
-    base = 260  # veh/h per entry lane-group (calibrate so peak ~ 0.7-0.85 v/c)
+    base = 320  # veh/h per entry lane-group (calibrate so peak ~ 0.7-0.85 v/c)
     if scenario == "train":
         scale *= rnd.uniform(0.5, 1.25); ns_f = rnd.uniform(0.6, 1.6); ew_f = rnd.uniform(0.6, 1.6)
         turn = (rnd.uniform(0.5, 0.8), rnd.uniform(0.1, 0.3)); n_amb = rnd.randint(0, 3) if n_amb < 0 else n_amb
@@ -39,7 +39,7 @@ def build(net, scenario, seed, scale, n_amb, out, horizon=3600):
     elif scenario == "normal_peak":   windows = [(0, horizon, 1.5, 0.8)]; turn = (0.65, 0.175); n_amb = 3 if n_amb < 0 else n_amb
     elif scenario == "tidal_surge":   windows = [(0, 1800, 1.6, 0.7), (1800, horizon, 0.7, 1.6)]; turn = (0.65, 0.175); n_amb = 4 if n_amb < 0 else n_amb
     elif scenario == "multi_emergency": windows = [(0, horizon, 1.2, 1.2)]; turn = (0.65, 0.175); n_amb = 4 if n_amb < 0 else n_amb
-    elif scenario == "oversat":       windows = [(0, horizon, 1.5, 1.3)]; scale *= 1.35; turn = (0.65, 0.175); n_amb = 2 if n_amb < 0 else n_amb
+    elif scenario == "oversat":       windows = [(0, horizon, 1.5, 1.3)]; scale *= 1.5; turn = (0.65, 0.175); n_amb = 2 if n_amb < 0 else n_amb
     elif scenario == "ood_heavy_turns": windows = [(0, horizon, 1.3, 1.0)]; turn = (0.35, 0.325); n_amb = 2 if n_amb < 0 else n_amb
     else: sys.exit("unknown scenario")
     L = ['<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">',

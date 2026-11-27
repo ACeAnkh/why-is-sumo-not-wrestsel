@@ -1,0 +1,11 @@
+{
+  "params_sha": "ea8b29361344",
+  "files": {
+    "configs/params.yaml": "2f7297fb569d35ade41b24821c36d3652fe33bddcb630778a41e421261bdc6ce",
+    "member1_sim_shield/sumo_env/metrics.py": "2825c84eca7b82a8e7b21d0774cc960b087e178a979c7932c4df87e2d80d70e9",
+    "docs/05_EVAL_PROTOCOL.md": "6dcdcefeb6c4f75c376043b7b6507631cc4058e1427ae4bd94198106371a7d5f",
+    "shared/telemetry_schema.json": "5d5d781596e46353507620f2c48fd3762341022eada4fcaf55a887d06d06a428"
+  },
+  "locked_utc": "2026-11-27T08:01:26+00:00",
+  "git_hash": "f4faa20+dirty"
+}
