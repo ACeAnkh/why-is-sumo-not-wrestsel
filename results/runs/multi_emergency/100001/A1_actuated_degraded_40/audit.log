@@ -1,0 +1,2 @@
+controller=actuated_degraded_40 net=organic2x2.net.xml net_sha256=fd8efb2d06ef3708c8548dc51a994cc2c8b1080db01e488863f738953c88c373 seed=100001 sensing=noisy
+sensor_accuracy=0.40 empirical=0.3997 polls=24985 correct=9986 false_neg=9970 false_pos=5029 fn_share_nominal=0.75 fn_share_empirical=0.6647

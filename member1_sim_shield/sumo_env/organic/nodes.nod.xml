@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="A0" x="190.00" y="180.00" type="traffic_light"/>
+    <node id="B0" x="420.00" y="240.00" type="traffic_light"/>
+    <node id="A1" x="250.00" y="440.00" type="traffic_light"/>
+    <node id="B1" x="500.00" y="500.00" type="traffic_light"/>
+    <node id="left0" x="50.00" y="160.00" type="priority"/>
+    <node id="bottom0" x="170.00" y="50.00" type="priority"/>
+    <node id="right0" x="570.00" y="265.00" type="priority"/>
+    <node id="bottom1" x="445.00" y="100.00" type="priority"/>
+    <node id="left1" x="100.00" y="460.00" type="priority"/>
+    <node id="top0" x="225.00" y="590.00" type="priority"/>
+    <node id="right1" x="640.00" y="470.00" type="priority"/>
+    <node id="top1" x="530.00" y="650.00" type="priority"/>
+</nodes>

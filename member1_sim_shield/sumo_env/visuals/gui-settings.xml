@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <scheme name="real world">
+        <opengl antialiase="0" dither="0" fps="0" drawBoundaries="0"/>
+        <background backgroundColor="238,238,233" showGrid="0" gridXSize="100" gridYSize="100" gridColor="255,255,255"/>
+        <edges laneEdgeMode="0" scaleMode="0" laneShowBorders="1" showBikeMarkings="1" showLinkDecals="0" showRails="0" hideConnectors="0" widthExaggeration="1.00">
+            <colorScheme name="uniform">
+                <entry color="76,84,94" name="uniform"/>
+            </colorScheme>
+        </edges>
+        <junctions junctionMode="0" drawShape="1" drawLinkTLIndex="0" drawLinkJunctionIndex="0">
+            <colorScheme name="uniform">
+                <entry color="76,84,94" name="uniform"/>
+            </colorScheme>
+        </junctions>
+        <vehicles vehicleMode="0" vehicleQuality="2" vehicle_minSize="2.20" vehicle_exaggeration="1.20" showBlinker="1">
+            <colorScheme name="given/assigned vehicle color">
+                <entry color="240,220,60"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+    <viewport zoom="170" x="345" y="350" angle="0"/>
+    <delay value="40"/>
+    <snapshot>
+        <file value="organic2x2.png"/>
+    </snapshot>
+</viewsettings>

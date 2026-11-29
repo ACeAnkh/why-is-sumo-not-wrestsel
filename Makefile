@@ -14,12 +14,17 @@ net: ; bash $(S)/make_net.sh
 demand: ; mkdir -p $(R)/routes; for sc in $(SCEN); do for s in $(SEEDS); do python3 $(S)/demand_gen.py --scenario $$sc --seed $$s --split test --out $(R)/routes/$${sc}_$$s.rou.xml || exit 1; done; done
 baseline: demand
 	@rm -f $(R)/jobs.txt; for sc in $(SCEN); do for s in $(SEEDS); do b=$(R)/runs/$$sc/$$s; \
-	 echo "python3 $(S)/run_baseline.py --route $(R)/routes/$${sc}_$$s.rou.xml --controller fixed --green 30 --seed $$s --out $$b/A0_fixed" >> $(R)/jobs.txt; \
-	 echo "python3 $(S)/run_baseline.py --net $(S)/grid2x2_actuated.net.xml --route $(R)/routes/$${sc}_$$s.rou.xml --controller actuated --seed $$s --out $$b/A1_actuated" >> $(R)/jobs.txt; \
-	 echo "python3 $(S)/run_baseline.py --route $(R)/routes/$${sc}_$$s.rou.xml --controller maxpressure --seed $$s --out $$b/A2_maxpressure" >> $(R)/jobs.txt; done; done
+	 echo "python3 $(S)/run_baseline.py --net $(S)/organic/organic2x2.net.xml --route $(R)/routes/$${sc}_$$s.rou.xml --controller fixed --seed $$s --out $$b/A0_fixed" >> $(R)/jobs.txt; \
+	 echo "python3 $(S)/run_baseline.py --net $(S)/organic/organic2x2.net.xml --route $(R)/routes/$${sc}_$$s.rou.xml --controller actuated --seed $$s --out $$b/A1_actuated" >> $(R)/jobs.txt; \
+	 echo "python3 $(S)/run_baseline.py --net $(S)/organic/organic2x2.net.xml --route $(R)/routes/$${sc}_$$s.rou.xml --controller actuated_degraded_40 --seed $$s --out $$b/A1_actuated_degraded_40" >> $(R)/jobs.txt; \
+	 echo "python3 $(S)/run_baseline.py --net $(S)/organic/organic2x2.net.xml --route $(R)/routes/$${sc}_$$s.rou.xml --controller maxpressure --seed $$s --out $$b/A2_maxpressure" >> $(R)/jobs.txt; done; done
 	xargs -P $(JOBS) -I{} sh -c "{} >/dev/null" < $(R)/jobs.txt
 tables: ; python3 $(S)/make_tables.py A0_fixed
 test: ; python3 -m pytest -q; rc=$$?; if [ $$rc -eq 5 ]; then echo "no tests collected yet (expected before M1/M2 add theirs)"; exit 0; fi; exit $$rc
+
+# sumo-demo: launch SUMO-GUI with the organic map (buildings + real-world scheme)
+sumo-demo:
+	sumo-gui -c $(S)/organic/organic2x2.sumocfg --delay 50
 
 # ---- ALL: integration check (see skills/wfeo-align/SKILL.md) ---------------
 # Usage: make align            -> report only, exit 0 unless a due artifact is broken

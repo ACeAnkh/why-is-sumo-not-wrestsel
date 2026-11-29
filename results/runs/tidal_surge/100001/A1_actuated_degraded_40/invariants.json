@@ -1,0 +1,11 @@
+{
+  "violations": 0,
+  "checked": [
+    "no_conflicting_greens",
+    "yellow_before_red",
+    "evp_cap",
+    "ambulance_serialisation",
+    "recovery_within_N",
+    "no_tier_flapping"
+  ]
+}
