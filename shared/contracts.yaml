@@ -18,6 +18,7 @@ test_seeds: [100000, 100009]                 # inclusive; must equal configs/par
 arms:                        # canonical directory names under results/runs/<scenario>/<seed>/<arm>/
   A0_fixed:              {producer: M1, needs_ppo: false}
   A1_actuated:           {producer: M1, needs_ppo: false}
+  A1_actuated_degraded_40: {producer: M1, needs_ppo: false}   # actuated with 40%-accurate loop detectors (wear-and-tear)
   A2_maxpressure:        {producer: M1, needs_ppo: false}
   A3_ppo:                {producer: M2, needs_ppo: true}
   A4_fixed_evp:          {producer: M1, needs_ppo: false}
@@ -38,7 +39,7 @@ run_files:                   # inside every results/runs/<scenario>/<seed>/<arm>
 ownership:                   # who may edit what without a CHANGES.md entry (used by `align_check.py --as Mx`)
   M1: ["member1_sim_shield/**", "results/routes/**", "results/tables/**", "results/replays/**", "shared/network_geometry.json",
        "shared/status/M1.md", "results/figures/m1_*",
-       "results/runs/*/*/A0_fixed/**", "results/runs/*/*/A1_actuated/**", "results/runs/*/*/A2_maxpressure/**",
+       "results/runs/*/*/A0_fixed/**", "results/runs/*/*/A1_actuated/**", "results/runs/*/*/A1_actuated_degraded_40/**", "results/runs/*/*/A2_maxpressure/**",
        "results/runs/*/*/A4_fixed_evp/**", "results/runs/*/*/A5_maxpressure_evp/**", "results/runs/*/*/A7_*/**"]
   M2: ["member2_rl/**", "results/training_history.csv", "shared/status/M2.md", "results/figures/m2_*", "results/tables/latency.json",
        "results/runs/*/*/A3_ppo/**", "results/runs/*/*/A6_ppo_evp/**"]

@@ -16,3 +16,19 @@ why: Calibrate traffic demand so normal_peak has v/c ~0.7-0.85 and oversat is ge
 change: demand_gen.py base=320 (was 260), oversat scale=1.5 (was 1.35); params.yaml fixed_green_s=25 (was 30), hypotheses_frozen_on set with thresholds
 rerun: all arms on all scenarios (demand and signal timing changed)
 approved: M1
+
+## RFC-2 Add sumo-demo target to Makefile for organic map demo
+status: accepted
+from: M1   affects: M1 M2 M3   touches: Makefile
+why: Provide a simple `make sumo-demo` command to launch SUMO-GUI with the organic map (buildings + real-world visual scheme) for quick visual verification
+change: Added `sumo-demo` target that runs `sumo-gui -c member1_sim_shield/sumo_env/organic/organic2x2.sumocfg --delay 50`; also added gui-settings-file reference to organic2x2.sumocfg and copied organic gui-settings.xml to visuals/gui-settings.xml for consistent rendering
+rerun: none
+approved: M1
+
+## RFC-3 Re-run baselines on organic2x2 and add degraded-actuated arm (40% sensor accuracy)
+status: proposed
+from: M1   affects: M1 M2 M3   touches: shared/contracts.yaml, Makefile, member1_sim_shield/sumo_env/run_baseline.py
+why: The Gate-1 baselines were generated on the older straight grid2x2 layout; the finalized road layout is organic2x2. Re-run every baseline on organic2x2 and add a degraded actuated controller (40%-accurate loop detectors) to show graceful degradation under sensor wear-and-tear.
+change: contracts.yaml gains canonical arm `A1_actuated_degraded_40` (producer M1) and its M1 ownership glob; run_baseline.py gains `actuated_degraded`/`actuated_degraded_40` controllers with `sensor_accuracy`, `fault_fn_share`, seeded fault RNG and empirical-accuracy logging; Makefile `baseline` target uses organic2x2.net.xml + the degraded arm and the params fixed_green_s. No existing field renamed; existing arms unchanged.
+rerun: all arms on all scenarios (network geometry changed grid2x2 -> organic2x2)
+approved: M1
