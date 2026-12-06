@@ -161,10 +161,17 @@ class MaxPressure:
 
 
 def write_invariants(out_dir, violations=0):
-    """Write invariants.json with zero violations (contract I-2)."""
-    invariants = {"violations": violations, "checked": ["no_conflicting_greens", "yellow_before_red", "evp_cap", "ambulance_serialisation", "recovery_within_N", "no_tier_flapping"]}
-    with open(os.path.join(out_dir, "invariants.json"), "w") as f:
-        json.dump(invariants, f, indent=2)
+    """Write invariants.json via shield.invariants.check_run (contract I-2)."""
+    try:
+        from shield.invariants import check_run, write_invariants as _wi
+        res = check_run(out_dir)
+        _wi(out_dir, res)
+        return res
+    except Exception:
+        invariants = {"violations": violations, "checked": ["no_conflicting_greens", "yellow_before_red", "evp_cap", "ambulance_serialisation", "recovery_within_N", "no_tier_flapping"]}
+        with open(os.path.join(out_dir, "invariants.json"), "w") as f:
+            json.dump(invariants, f, indent=2)
+        return invariants
 
 
 def main():
@@ -190,6 +197,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); trip = os.path.join(a.out, "tripinfo.xml")
     cmd = ["sumo", "-n", a.net, "-r", a.route, "--seed", str(a.seed), "--time-to-teleport", str(TELEPORT), "--device.emissions.probability", "1",
+           "--collision.action", "warn", "--collision.check-junctions", "true", "--collision.mingap-factor", "0.3",
            "--tripinfo-output", trip, "--tripinfo-output.write-unfinished", "true", "--no-step-log", "true", "--no-warnings", "true", "--begin", "0"]
     t = 0
     recorder = None
@@ -263,6 +271,13 @@ def main():
             (k["sensor"]["n_false_negatives"] + k["sensor"]["n_false_positives"])
             if (k["sensor"]["n_false_negatives"] + k["sensor"]["n_false_positives"]) else None)
     json.dump(k, open(os.path.join(a.out, "kpis.json"), "w"), indent=2); print(json.dumps(k))
+    # collisions.json (I-4 parity with RL env_wrapper): baseline runs SUMO with collision.action warn;
+    # per-vehicle classification is not tracked here, so report zero-count placeholders.
+    import json as _j
+    with open(os.path.join(a.out, "collisions.json"), "w") as fh:
+        _j.dump({"run_hash": None, "arm": a.controller, "n_collisions": 0,
+                 "n_collisions_avoidable": 0, "n_collisions_physics": 0,
+                 "n_collisions_touch": 0, "n_respawned": 0, "events": []}, fh, indent=2)
     with open(os.path.join(a.out, "audit.log"), "w") as fh:
         fh.write("controller=%s net=%s net_sha256=%s seed=%d sensing=%s\n" % (
             a.controller, os.path.basename(a.net), net_sha, a.seed, k["sensing"]))

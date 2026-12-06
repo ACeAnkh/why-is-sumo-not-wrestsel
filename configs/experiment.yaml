@@ -1,0 +1,38 @@
+# S0 experiment config - ONE file that decides every run.
+# Everything here feeds run_hash, so a number in results/ can always be traced back to
+# this file. Changing physics or eval semantics invalidates every earlier run (see README).
+name: gwf-s0
+physics:                       # A-2: physical realism layer. Changing these changes ALL KPIs.
+  tau_s: 1.1                   # Krauss reaction/headway time (SUMO default 1.0)
+  bus_tau_s: 1.5               # heavy vehicle needs a longer reaction time
+  ambulance_tau_s: 0.9
+  accel: 2.6
+  decel: 4.5
+  emergency_decel: 9.0         # hard-brake limit used for the avoidable/unavoidable split
+  sigma: 0.5                   # Krauss driver imperfection
+collisions:
+  check: true                  # --collision.check-junctions + getCollidingVehiclesIDList
+  mingap_factor: 0.3
+  respawn: true                # remove the colliding car and put it back at the route entry
+  respawn_delay_s: 0
+eval:
+  sensing: noisy               # noisy = the same SensingModel the policy sees; ideal = appendix only
+  shield: true                 # every arm runs inside I1-I8
+  decision_dt_s: 5
+  fixed_green_s: 42            # A0/A1/A4 green; tuned on validation seeds, never on test
+  scenarios: [normal_peak, tidal_surge, multi_emergency, oversat]
+  test_seeds: [100000, 100001, 100002, 100003, 100004, 100005, 100006, 100007, 100008, 100009]
+evp:
+  mode: priority               # S1: priority (reward-driven) with preemption as timeout fallback
+  priority_fallback_s: 20      # the policy gets 20 s to serve the ambulance before the shield preempts
+  w_amb: 1.5                   # reward = R1 - w_amb * (growth of ambulance waiting) / n_veh
+  train_prob: 0.5              # fraction of training episodes that carry an ambulance
+training:
+  episodes: 300
+  seeds: [0, 1, 2]
+  val_every: 4                 # checkpoint feedback cadence
+  val_seeds: [9000, 9001, 9002, 9003, 9004]
+  save_every_steps: 2000       # ~4 episodes; write models/<seed>/ckpt.pt (resumable)
+  hidden: 64
+  lr: 0.0003
+  reopen_probe: 0.0            # reserved: corridor reward weight (S2)

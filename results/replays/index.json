@@ -19,6 +19,62 @@
         100004,
         100005
       ]
+    },
+    {
+      "scenario": "multi_emergency",
+      "arm": "A3_ppo",
+      "seed": 100000,
+      "variant": "base",
+      "path": "results/runs/multi_emergency/100000/A3_ppo/replay.json.gz",
+      "median_seed_of": [
+        100000,
+        100000,
+        100000,
+        100000
+      ],
+      "run_hash": "b3581c6602ad703a"
+    },
+    {
+      "scenario": "normal_peak",
+      "arm": "A3_ppo",
+      "seed": 100000,
+      "variant": "base",
+      "path": "results/runs/normal_peak/100000/A3_ppo/replay.json.gz",
+      "median_seed_of": [
+        100000,
+        100000,
+        100000,
+        100000
+      ],
+      "run_hash": "77f547b26ad7ee5b"
+    },
+    {
+      "scenario": "oversat",
+      "arm": "A3_ppo",
+      "seed": 100000,
+      "variant": "base",
+      "path": "results/runs/oversat/100000/A3_ppo/replay.json.gz",
+      "median_seed_of": [
+        100000,
+        100000,
+        100000,
+        100000
+      ],
+      "run_hash": "970566120851484f"
+    },
+    {
+      "scenario": "tidal_surge",
+      "arm": "A3_ppo",
+      "seed": 100000,
+      "variant": "base",
+      "path": "results/runs/tidal_surge/100000/A3_ppo/replay.json.gz",
+      "median_seed_of": [
+        100000,
+        100000,
+        100000,
+        100000
+      ],
+      "run_hash": "0943e6a753eae087"
     }
   ]
 }

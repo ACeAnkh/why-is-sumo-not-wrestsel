@@ -10,3 +10,6 @@ Team of 3, deadline 12 Dec 2026 23:59 UTC. **Read `MAIN_PROMPT.md` first**, then
 
 Rules in one line each: same route+seed for every arm; test seeds untouched until Gate 2; safety invariants zero violations; KPIs only from `metrics.py`; everything simulated is labelled; stay in your folder; changes to shared files go through `shared/CHANGES.md`. Details: `MAIN_PROMPT.md` s3.
 Start and end every session with `make align` (end: `make align AS=<M1|M2|M3>`).
+
+## Environment
+Shell is Windows PowerShell. NEVER use bash syntax (`&&`, `grep`, `head`, `tail`, `ls -la`, `cat` with flags). Use PowerShell equivalents (`;`, `Select-String`, `Get-Content -TotalCount`, `Get-ChildItem`) or Python one-liners instead.
