@@ -1,0 +1,6 @@
+suite,scenario,seed,arm,avg_wait_s,p95_wait_s,throughput_veh_h,n_unfinished,ev_delay_s,collisions_total,collisions_avoidable,collisions_physics,collisions_touch,I2_viol,I4_viol,I6_viol,I8_viol,safety_violations_total,runtime_s
+val,val,9000,A0_fixed,29.656886715566422,82.0,1473.6,0,113.68,0,0,0,0,0,0,0,0,0,24.18251347541809
+val,val,9000,A1_actuated,31.033414832925835,92.0,1477.2,0,56.2,1,1,0,0,0,0,0,1,1,23.81826424598694
+val,val,9000,A2_maxpressure,11.352893235533822,37.0,1472.3999999999999,0,47.12,0,0,0,0,0,0,0,0,0,23.888845682144165
+val,val,9000,A1_actuated_degraded_40,20.822330888345558,59.0,1476.0,0,47.7,0,0,0,0,0,0,0,0,0,23.133742570877075
+val,val,9000,GreenWave_v1.1,17.556642216788916,46.0,1480.8,0,10.04,0,0,0,0,0,0,0,0,0,26.891602039337158

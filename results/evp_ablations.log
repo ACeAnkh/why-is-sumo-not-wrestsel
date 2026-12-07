@@ -1,0 +1,152 @@
+[2026-12-01 17:06:07] EVP Ablations pipeline start
+[2026-12-01 17:06:07] Scenarios: ['normal_peak', 'tidal_surge', 'multi_emergency', 'oversat']
+[2026-12-01 17:06:07] Seeds: [100000, 100001, 100002, 100003, 100004, 100005, 100006, 100007, 100008, 100009]
+[2026-12-01 17:06:07] Arms: A4_fixed_evp, A5_maxpressure_evp
+[2026-12-01 17:06:07] Total cells: 80
+[2026-12-01 17:06:07] === SMOKE CHECK ===
+[2026-12-01 17:06:07] Smoke: multi_emergency/100000/A4_fixed_evp
+[2026-12-01 17:06:07]   -> skip (already valid)
+[2026-12-01 17:06:07] Smoke: multi_emergency/100000/A5_maxpressure_evp
+[2026-12-01 17:06:07]   -> skip (already valid)
+[2026-12-01 17:06:07] Comparing with unshielded baselines...
+[2026-12-01 17:06:07]   A0_fixed vs A4_fixed_evp: base amb_wait=28.6 evp amb_wait=32.1
+[2026-12-01 17:06:07]   WARNING: EVP did not improve ambulance wait time
+[2026-12-01 17:06:07]   A2_maxpressure vs A5_maxpressure_evp: base amb_wait=15.2 evp amb_wait=20.3
+[2026-12-01 17:06:07]   WARNING: EVP did not improve ambulance wait time
+[2026-12-01 17:06:07] Smoke check passed
+[2026-12-01 17:06:07] Full evaluation start
+[2026-12-01 17:06:07] Total tasks: 80
+[2026-12-01 17:06:08] CELL: normal_peak/100000/A4_fixed_evp -> skip (already valid)
+[2026-12-01 17:06:08] CELL: normal_peak/100000/A5_maxpressure_evp -> skip (already valid)
+[2026-12-01 17:06:08] CELL ERROR: normal_peak/100001/A4_fixed_evp -> [Errno 13] The process cannot access the file because it is being used by another process: 'C:\\Users\\REACTOR\\Downloads\\wfeo-traffic-agent-kit-v4\\wfeo-traffic-agent-kit-v4\\results\\runs\\normal_peak\\100001\\A4_fixed_evp\\tripinfo.xml'
+[2026-12-01 17:06:08] CELL ERROR: normal_peak/100001/A5_maxpressure_evp -> [Errno 13] The process cannot access the file because it is being used by another process: 'C:\\Users\\REACTOR\\Downloads\\wfeo-traffic-agent-kit-v4\\wfeo-traffic-agent-kit-v4\\results\\runs\\normal_peak\\100001\\A5_maxpressure_evp\\tripinfo.xml'
+[2026-12-01 17:06:50] CELL: normal_peak/100002/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:06:50] CELL ERROR: normal_peak/100003/A4_fixed_evp -> [Errno 13] The process cannot access the file because it is being used by another process: 'C:\\Users\\REACTOR\\Downloads\\wfeo-traffic-agent-kit-v4\\wfeo-traffic-agent-kit-v4\\results\\runs\\normal_peak\\100003\\A4_fixed_evp\\tripinfo.xml'
+[2026-12-01 17:06:50] CELL: normal_peak/100002/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:07:30] CELL: normal_peak/100004/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:07:31] CELL: normal_peak/100003/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:08:06] CELL: normal_peak/100004/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:08:07] CELL: normal_peak/100005/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:08:37] CELL: normal_peak/100006/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:08:38] CELL: normal_peak/100005/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:09:08] CELL: normal_peak/100006/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:09:11] CELL: normal_peak/100007/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:09:39] CELL: normal_peak/100007/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:09:43] CELL: normal_peak/100008/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:10:10] CELL: normal_peak/100008/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:10:13] CELL: normal_peak/100009/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:10:39] CELL: normal_peak/100009/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:10:46] CELL: tidal_surge/100000/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:11:12] CELL: tidal_surge/100000/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:11:17] CELL: tidal_surge/100001/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:11:42] CELL: tidal_surge/100001/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:11:49] CELL: tidal_surge/100002/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:12:14] CELL: tidal_surge/100002/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:12:23] CELL: tidal_surge/100003/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:12:47] CELL: tidal_surge/100003/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:12:56] CELL: tidal_surge/100004/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:13:19] CELL: tidal_surge/100004/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:13:29] CELL: tidal_surge/100005/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:13:51] CELL: tidal_surge/100005/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:13:59] CELL: tidal_surge/100006/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:14:21] CELL: tidal_surge/100006/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:14:30] CELL: tidal_surge/100007/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:14:51] CELL: tidal_surge/100007/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:15:02] CELL: tidal_surge/100008/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:15:23] CELL: tidal_surge/100008/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:15:34] CELL: tidal_surge/100009/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:15:34] CELL: multi_emergency/100000/A4_fixed_evp -> skip (already valid)
+[2026-12-01 17:15:34] CELL: multi_emergency/100000/A5_maxpressure_evp -> skip (already valid)
+[2026-12-01 17:15:55] CELL: tidal_surge/100009/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:16:07] CELL: multi_emergency/100001/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:16:28] CELL: multi_emergency/100001/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:16:39] CELL: multi_emergency/100002/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:17:00] CELL: multi_emergency/100002/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:17:14] CELL: multi_emergency/100003/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:17:35] CELL: multi_emergency/100003/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:17:48] CELL: multi_emergency/100004/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:18:10] CELL: multi_emergency/100004/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:18:23] CELL: multi_emergency/100005/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:18:44] CELL: multi_emergency/100005/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:18:54] CELL: multi_emergency/100006/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:19:16] CELL: multi_emergency/100006/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:19:27] CELL: multi_emergency/100007/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:19:49] CELL: multi_emergency/100007/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:20:00] CELL: multi_emergency/100008/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:20:24] CELL: multi_emergency/100008/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:20:34] CELL: multi_emergency/100009/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:20:58] CELL: multi_emergency/100009/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:24:42] CELL: oversat/100000/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:27:28] CELL: oversat/100000/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:28:42] CELL: oversat/100001/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:32:39] CELL: oversat/100002/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:34:46] CELL: oversat/100001/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:38:25] CELL: oversat/100002/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:39:05] CELL: oversat/100003/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:42:19] CELL: oversat/100004/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:44:25] CELL: oversat/100003/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:48:05] CELL: oversat/100004/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:49:02] CELL: oversat/100005/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:54:44] CELL: oversat/100006/A4_fixed_evp -> done (violations=0)
+[2026-12-01 17:54:49] CELL: oversat/100005/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 17:59:24] CELL: oversat/100006/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 18:02:05] CELL: oversat/100007/A4_fixed_evp -> done (violations=0)
+[2026-12-01 18:05:15] CELL: oversat/100008/A4_fixed_evp -> done (violations=0)
+[2026-12-01 18:06:55] CELL: oversat/100007/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 18:12:08] CELL: oversat/100009/A4_fixed_evp -> done (violations=0)
+[2026-12-01 18:12:13] CELL: oversat/100008/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 18:16:32] CELL: oversat/100009/A5_maxpressure_evp -> done (violations=0)
+[2026-12-01 18:16:32] Full evaluation complete
+[2026-12-01 18:16:32] Generating tables...
+[2026-12-01 18:16:32] RUN: C:\Users\REACTOR\AppData\Local\Python\pythoncore-3.15-64\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member1_sim_shield\sumo_env\make_tables.py
+[2026-12-01 18:16:34] dal_surge | A3_ppo | mode | ambulance | 18 | 67.0 | 49.8 | 9.8 | 104.9 |
+| tidal_surge | A3_ppo | mode | bus | 590 | 61.1 | 224.4 | 10.4 | 100.4 |
+| tidal_surge | A3_ppo | mode | passenger | 24176 | 62.6 | 262.2 | 9.3 | 95.4 |
+| tidal_surge | A4_fixed_evp | approach | bottom | 6281 | 31.4 | 82.5 | 0.6 | 55.2 |
+| tidal_surge | A4_fixed_evp | approach | left | 6372 | 32.0 | 86.9 | 0.6 | 55.9 |
+| tidal_surge | A4_fixed_evp | approach | right | 6228 | 32.3 | 92.2 | 0.7 | 55.9 |
+| tidal_surge | A4_fixed_evp | approach | top | 6311 | 31.5 | 87.2 | 0.5 | 55.5 |
+| tidal_surge | A4_fixed_evp | mode | ambulance | 18 | 21.3 | 17.3 | 0.1 | 52.6 |
+| tidal_surge | A4_fixed_evp | mode | bus | 606 | 30.7 | 81.1 | 0.9 | 60.9 |
+| tidal_surge | A4_fixed_evp | mode | passenger | 24568 | 31.8 | 87.3 | 0.6 | 55.5 |
+| tidal_surge | A5_maxpressure_evp | approach | bottom | 6281 | 17.8 | 50.3 | 0.5 | 37.4 |
+| tidal_surge | A5_maxpressure_evp | approach | left | 6372 | 19.7 | 53.3 | 0.5 | 40.2 |
+| tidal_surge | A5_maxpressure_evp | approach | right | 6228 | 19.1 | 53.6 | 0.5 | 38.6 |
+| tidal_surge | A5_maxpressure_evp | approach | top | 6311 | 18.8 | 52.7 | 0.5 | 38.4 |
+| tidal_surge | A5_maxpressure_evp | mode | ambulance | 18 | 20.1 | 15.6 | 0.0 | 45.0 |
+| tidal_surge | A5_maxpressure_evp | mode | bus | 606 | 18.5 | 47.6 | 0.7 | 43.8 |
+| tidal_surge | A5_maxpressure_evp | mode | passenger | 24568 | 18.9 | 52.9 | 0.5 | 38.5 |
+| tidal_surge | A6_ppo_evp | approach | bottom | 6281 | 45.0 | 150.4 | 0.7 | 73.6 |
+| tidal_surge | A6_ppo_evp | approach | left | 6272 | 52.5 | 171.3 | 4.9 | 85.2 |
+| tidal_surge | A6_ppo_evp | approach | right | 5942 | 88.4 | 304.4 | 16.8 | 119.4 |
+| tidal_surge | A6_ppo_evp | approach | top | 6310 | 48.2 | 208.0 | 13.8 | 80.5 |
+| tidal_surge | A6_ppo_evp | mode | ambulance | 18 | 27.5 | 22.1 | 14.5 | 62.5 |
+| tidal_surge | A6_ppo_evp | mode | bus | 591 | 59.5 | 224.6 | 10.3 | 98.3 |
+| tidal_surge | A6_ppo_evp | mode | passenger | 24196 | 58.1 | 250.9 | 8.9 | 89.0 |
+
+[2026-12-01 18:16:34] Running align check...
+[2026-12-01 18:16:34] RUN: C:\Users\REACTOR\AppData\Local\Python\pythoncore-3.15-64\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\skills\wfeo-align\scripts\align_check.py --as M1
+[2026-12-01 18:16:36] LL  changes          RFC-1 is 'accepted' without approved: M1 M2 M3
+  ALL  changes          RFC-2 is 'accepted' without approved: M1 M2 M3
+  M1   ownership        M1 changed files owned by someone else: member2_rl/rl_engine/env_wrapper.py, member2_rl/rl_engine/evaluate.py, member2_rl/rl_engine/export_policy.py, member2_rl/rl_engine/models/best.pt, member2_rl/rl_engine/models/expA_ft_lr1e4/best.pt, member2_rl/rl_engine/models/expA_ft_lr1e4/ckpt.pt
+  M1+M2 invariants_clean runs with safety violations (invalid per AGENTS rule 2): results\runs\multi_emergency\100000\A3_ppo=82; results\runs\multi_emergency\100000\A6_ppo_evp=93; results\runs\multi_emergency\100001\A3_ppo=82; results\runs\multi_emergency\100001\A6_ppo_evp=79; results\runs\multi_emergency\100002\A3_ppo=106
+
+[MISSING]
+  M3   requirements_doc member3_web_writing/submission/REQUIREMENTS.md (due 2026-11-26)
+
+[WARN]
+  M3   status_M3        status updated 6 day(s) ago
+
+[PENDING]
+  M1   fault_runs       results/runs/{scenario}/{seed}/{arm}/ - 0/20 runs (due 2026-12-07)
+  M3   cost_model       member3_web_writing/submission/cost_model.csv (due 2026-12-07)
+  M3   dashboard_build  member3_web_writing/web_dashboard/dist/index.html (due 2026-12-07)
+  M3   feasibility      member3_web_writing/submission/feasibility_study.md (due 2026-12-07)
+  M3   team_photo       member3_web_writing/submission/team_photo.* (due 2026-12-10)
+  M3   technical_design member3_web_writing/submission/technical_design.md (due 2026-12-07)
+  M3   video            member3_web_writing/submission/video/final.* (due 2026-12-10)
+  M3   written_submission member3_web_writing/submission/written_submission.md (due 2026-12-10)
+
+[OK] 25 checks: ablation_runs, baseline_runs, env_wrapper, equity_table, evp_api, faults_api, geometry, invariant_tests, invariants_api, latency, lock, net_2x2, params, policy_export, policy_meta, replay_index, same-inputs, seed-ranges, sensing_api, status_M1, status_M2, summary_table, telemetry_schema, tier_api, training_history
+
+[2026-12-01 18:16:36] EVP Ablations pipeline complete

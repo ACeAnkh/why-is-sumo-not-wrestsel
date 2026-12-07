@@ -1,0 +1,10 @@
+{
+  "run_hash": null,
+  "arm": "fixed",
+  "n_collisions": 0,
+  "n_collisions_avoidable": 0,
+  "n_collisions_physics": 0,
+  "n_collisions_touch": 0,
+  "n_respawned": 0,
+  "events": []
+}

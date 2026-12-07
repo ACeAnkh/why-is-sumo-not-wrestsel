@@ -5,3 +5,13 @@ results/routes/
 results/jobs.txt
 results/runs/**/tripinfo.xml
 .pytest_cache/
+
+# Environment & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Heavy replay export archives (share via Drive / GitHub Releases instead)
+results/handoff_grid2x2_replays.zip
+results/handoff_grid2x2_replays/

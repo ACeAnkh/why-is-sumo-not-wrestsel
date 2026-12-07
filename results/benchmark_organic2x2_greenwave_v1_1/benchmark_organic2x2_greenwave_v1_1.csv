@@ -1,0 +1,3 @@
+arm,seed,net,avg_wait_s,p95_wait_s,throughput_veh_h,n_unfinished,ev_delay_s,n_collisions,n_collisions_avoidable,n_collisions_physics,n_collisions_touch,safety_violations,switches,co2_g_per_veh_km
+A0_fixed,9000,organic2x2,28.10190325138779,75.0,3022.7999999999997,0,57.01,,,,,,,438.82753414087716
+A2_maxpressure,9000,organic2x2,15.28191911181602,49.0,3009.6,0,43.57666666666666,,,,,,,360.6669618306673

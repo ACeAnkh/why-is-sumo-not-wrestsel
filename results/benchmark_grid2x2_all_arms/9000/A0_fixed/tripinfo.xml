@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T12:44:27.877527+08:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\REACTOR\Downloads\greenwave-v1.1-s4b-ep10\sumo_assets\grid2x2.net.xml"/>
+        <route-files value="C:\Users\REACTOR\Downloads\greenwave-v1.1-s4b-ep10\sumo_assets\routes\val_9000.rou.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\benchmark_grid2x2_all_arms\9000\A0_fixed\tripinfo.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+    </time>
+
+    <processing>
+        <collision.action value="warn"/>
+        <collision.check-junctions value="true"/>
+        <collision.mingap-factor value="0.3"/>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <no-warnings value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <emissions>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+    <traci_server>
+        <remote-port value="57772"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="9000"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="p76.0" depart="22.00" departLane="top0A1_0" departPos="4.60" departSpeed="13.89" departDelay="0.23" arrival="61.00" arrivalLane="A1left1_0" arrivalPos="239.60" arrivalSpeed="13.50" duration="39.00" routeLength="483.63" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.14" rerouteNo="0" devices="tripinfo_p76.0 routing_p76.0 emissions_p76.0" vType="passenger" speedFactor="1.08" vaporized="">
+        <emissions CO_abs="858.09" CO2_abs="96541.68" HC_abs="5.94" PMx_abs="1.30" NOx_abs="35.82" fuel_abs="30792.46" electricity_abs="0.00"/>
+    </tripinfo>
+    <tripinfo id="p2.0" depart="2.00" departLane="bottom0A0_1" departPos="4.60" departSpeed="13.41" departDelay="0.08" arrival="63.00" arrivalLane="A1left1_1" arrivalPos="239.60" arrivalSpeed="13.38" duration="61.00" routeLength="743.95" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.34" rerouteNo="1" devices="tripinfo_p2.0 routing_p2.0 emissions_p2.0" vType="passenger" speedFactor="0.97" vaporized="">
+        <emissions CO_abs="1255.86" CO2_abs="140083.67" HC_abs="8.69" PMx_abs="1.85" NOx_abs="51.93" fuel_abs="44680.46" electricity_abs="0.00"/>
+    </tripinfo>
+    <tripinfo id="p4.0" depart="7.00" departLane="bottom0A0_0" departPos="4.60" departSpeed="13.89" departDelay="0.36" arrival="64.00" arrivalLane="A1top0_0" arrivalPos="239.60" arrivalSpeed="12.61" duration="57.00" routeLength="745.40" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.67" rerouteNo="1" devices="tripinfo_p4.0 routing_p4.0 emissions_p4.0" vType="passenger" speedFactor="1.03" vaporized="">
+        <emissions CO_abs="762.02" CO2_abs="122909.59" HC_abs="5.98" PMx_abs="1.44" NOx_abs="43.64" fuel_abs="39202.72" electricity_abs="0.00"/>
+    </tripinfo>

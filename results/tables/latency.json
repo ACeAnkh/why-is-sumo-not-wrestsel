@@ -1,0 +1,9 @@
+{
+  "device": "laptop CPU (this machine), single thread",
+  "n": 2000,
+  "median_ms": 0.241,
+  "p99_ms": 0.76,
+  "junctions": 4,
+  "obs_dim": 20,
+  "note": "torch eager, batch 1, simulated obs"
+}

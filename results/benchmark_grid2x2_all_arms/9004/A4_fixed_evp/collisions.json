@@ -1,0 +1,56 @@
+{
+  "run_hash": "552ad740af534b8b",
+  "arm": "A4_fixed_evp",
+  "n_collisions": 3,
+  "n_collisions_avoidable": 3,
+  "n_collisions_physics": 0,
+  "n_collisions_touch": 0,
+  "n_respawned": 6,
+  "events": [
+    {
+      "t": 770,
+      "ego": "p8.9",
+      "other": "p92.13",
+      "type": "passenger",
+      "speed": 5.84,
+      "other_speed": 3.95,
+      "dv": 9.49,
+      "x": 501.1,
+      "y": 257.2,
+      "class": "avoidable",
+      "kind": "impact",
+      "action": "respawn"
+    },
+    {
+      "t": 1265,
+      "ego": "p16.33",
+      "other": "p46.17",
+      "type": "passenger",
+      "speed": 5.8,
+      "other_speed": 4.02,
+      "dv": 9.53,
+      "x": 492.7,
+      "y": 501.2,
+      "class": "avoidable",
+      "kind": "impact",
+      "action": "respawn"
+    },
+    {
+      "t": 2825,
+      "ego": "p38.38",
+      "other": "p80.19",
+      "type": "passenger",
+      "speed": 6.12,
+      "other_speed": 3.42,
+      "dv": 9.38,
+      "x": 251.3,
+      "y": 508.5,
+      "class": "avoidable",
+      "kind": "impact",
+      "action": "respawn"
+    }
+  ],
+  "tau_s": 1.1,
+  "emergency_decel": 9.0,
+  "note": "kind=touch: overlap at rest (dv<1 m/s, reported not blamed); class=physics: closing speed > emergency_decel*tau, no brake can absorb it; class=avoidable + kind=impact: the controller is accountable (invariant I8)"
+}

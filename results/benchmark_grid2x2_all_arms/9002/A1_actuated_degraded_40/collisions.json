@@ -1,0 +1,28 @@
+{
+  "run_hash": "97727e1c47f61ffb",
+  "arm": "A1_actuated_degraded_40",
+  "n_collisions": 1,
+  "n_collisions_avoidable": 1,
+  "n_collisions_physics": 0,
+  "n_collisions_touch": 0,
+  "n_respawned": 2,
+  "events": [
+    {
+      "t": 1066,
+      "ego": "p10.15",
+      "other": "p12.5",
+      "type": "passenger",
+      "speed": 0.0,
+      "other_speed": 5.33,
+      "dv": 5.33,
+      "x": 494.5,
+      "y": 249.1,
+      "class": "avoidable",
+      "kind": "impact",
+      "action": "respawn"
+    }
+  ],
+  "tau_s": 1.1,
+  "emergency_decel": 9.0,
+  "note": "kind=touch: overlap at rest (dv<1 m/s, reported not blamed); class=physics: closing speed > emergency_decel*tau, no brake can absorb it; class=avoidable + kind=impact: the controller is accountable (invariant I8)"
+}

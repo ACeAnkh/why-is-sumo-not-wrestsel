@@ -1,0 +1,31 @@
+{
+  "violations": 0,
+  "checked": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8"
+  ],
+  "by_rule": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0,
+    "I8": 0
+  },
+  "details": [],
+  "collision_detail": {
+    "n_collisions": 0,
+    "avoidable": 0,
+    "touch": 0,
+    "physics": 0,
+    "n_respawned": 0
+  }
+}

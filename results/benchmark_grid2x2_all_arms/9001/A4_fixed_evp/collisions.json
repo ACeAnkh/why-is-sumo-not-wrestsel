@@ -1,0 +1,13 @@
+{
+  "run_hash": "16b4c184e72172a5",
+  "arm": "A4_fixed_evp",
+  "n_collisions": 0,
+  "n_collisions_avoidable": 0,
+  "n_collisions_physics": 0,
+  "n_collisions_touch": 0,
+  "n_respawned": 0,
+  "events": [],
+  "tau_s": 1.1,
+  "emergency_decel": 9.0,
+  "note": "kind=touch: overlap at rest (dv<1 m/s, reported not blamed); class=physics: closing speed > emergency_decel*tau, no brake can absorb it; class=avoidable + kind=impact: the controller is accountable (invariant I8)"
+}

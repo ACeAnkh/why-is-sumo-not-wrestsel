@@ -1,1 +1,0 @@
-suite,scenario,seed,arm,avg_wait_s,p95_wait_s,throughput_veh_h,n_unfinished,ev_delay_s,collisions_total,collisions_avoidable,collisions_physics,collisions_touch,I2_viol,I4_viol,I6_viol,I8_viol,safety_violations_total,runtime_s

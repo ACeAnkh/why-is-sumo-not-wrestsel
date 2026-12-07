@@ -1,0 +1,33 @@
+{
+  "violations": 1,
+  "checked": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8"
+  ],
+  "by_rule": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0,
+    "I8": 1
+  },
+  "details": [
+    "I8: collision at t=170 p38.3/p82.0 dv=8.66 m/s (avoidable)"
+  ],
+  "collision_detail": {
+    "n_collisions": 1,
+    "avoidable": 1,
+    "touch": 0,
+    "physics": 0,
+    "n_respawned": 2
+  }
+}

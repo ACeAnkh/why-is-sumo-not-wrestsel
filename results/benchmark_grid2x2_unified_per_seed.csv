@@ -1,0 +1,76 @@
+seed,arm,source,evp_mode,tier,label,mean_wait_s,p95_wait_s,ev_delay_s,safety_violations_total,throughput_veh_h
+9000,A0_fixed,local_10arm_benchmark,OFF,supplementary,A0_fixed (30s),29.656886715566422,82.0,113.68,0.0,1473.6
+9000,A1_actuated,local_10arm_benchmark,OFF,primary,A1_actuated,31.033414832925835,92.0,56.2,1.0,1477.2
+9000,A1_actuated_degraded_40,local_10arm_benchmark,OFF,primary,A1_actuated (40% degraded),20.822330888345558,59.0,47.7,0.0,1476.0
+9000,A2_maxpressure,local_10arm_benchmark,OFF,supplementary,A2_maxpressure,11.352893235533822,37.0,47.12,0.0,1472.3999999999999
+9000,A3_ppo,local_10arm_benchmark,OFF,primary,A3_ppo (baseline PPO),12.475957620211899,29.0,30.8,0.0,1476.0
+9000,A5_maxpressure_evp,local_10arm_benchmark,ON,supplementary,A5_maxpressure_evp,11.315403422982886,36.0,18.52,0.0,1466.3999999999999
+9000,A6_ppo_evp,local_10arm_benchmark,ON,primary,A6_ppo_evp (baseline PPO + EVP),12.336593317033415,30.0,24.0,0.0,1477.2
+9000,Fixed_42s,member1_val_rerun,OFF,primary,Fixed 42s — EVP OFF,31.1,,,,
+9000,Fixed_42s,member1_val_rerun,ON,primary,Fixed 42s — EVP ON,32.8,,,,
+9000,GreenWave_v1.1,member1_val_rerun,OFF,primary,GreenWave_v1.1 — EVP OFF,17.7,,,,
+9000,GreenWave_v1.1,member1_val_rerun,ON,primary,GreenWave_v1.1 — EVP ON,17.6,,,,
+9000,GreenWave_v2,member1_val_rerun,OFF,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP OFF,9.2,,,,
+9000,GreenWave_v2,member1_val_rerun,ON,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP ON,9.2,,,,
+9000,pure_mp_2s,member1_val_rerun,OFF,primary,pure_mp_2s — EVP OFF,8.6,,,,
+9000,pure_mp_2s,member1_val_rerun,ON,primary,pure_mp_2s — EVP ON,8.7,,,,
+9001,A0_fixed,local_10arm_benchmark,OFF,supplementary,A0_fixed (30s),31.142553191489363,88.0,0.0,0.0,1128.0
+9001,A1_actuated,local_10arm_benchmark,OFF,primary,A1_actuated,34.242553191489364,89.0,0.0,0.0,1140.0
+9001,A1_actuated_degraded_40,local_10arm_benchmark,OFF,primary,A1_actuated (40% degraded),21.83723404255319,61.0,0.0,0.0,1130.3999999999999
+9001,A2_maxpressure,local_10arm_benchmark,OFF,supplementary,A2_maxpressure,10.337234042553192,35.0,0.0,1.0,1137.6
+9001,A3_ppo,local_10arm_benchmark,OFF,primary,A3_ppo (baseline PPO),10.47872340425532,24.0,0.0,0.0,1134.0
+9001,A5_maxpressure_evp,local_10arm_benchmark,ON,supplementary,A5_maxpressure_evp,10.027659574468085,33.0,0.0,1.0,1137.6
+9001,A6_ppo_evp,local_10arm_benchmark,ON,primary,A6_ppo_evp (baseline PPO + EVP),10.453191489361702,25.0,0.0,0.0,1135.2
+9001,Fixed_42s,member1_val_rerun,OFF,primary,Fixed 42s — EVP OFF,32.6,,,,
+9001,Fixed_42s,member1_val_rerun,ON,primary,Fixed 42s — EVP ON,32.6,,,,
+9001,GreenWave_v1.1,member1_val_rerun,OFF,primary,GreenWave_v1.1 — EVP OFF,17.2,,,,
+9001,GreenWave_v1.1,member1_val_rerun,ON,primary,GreenWave_v1.1 — EVP ON,15.9,,,,
+9001,GreenWave_v2,member1_val_rerun,OFF,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP OFF,9.3,,,,
+9001,GreenWave_v2,member1_val_rerun,ON,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP ON,8.9,,,,
+9001,pure_mp_2s,member1_val_rerun,OFF,primary,pure_mp_2s — EVP OFF,8.5,,,,
+9001,pure_mp_2s,member1_val_rerun,ON,primary,pure_mp_2s — EVP ON,8.5,,,,
+9002,A0_fixed,local_10arm_benchmark,OFF,supplementary,A0_fixed (30s),30.983606557377048,84.0,0.0,0.0,1240.8
+9002,A1_actuated,local_10arm_benchmark,OFF,primary,A1_actuated,37.049180327868854,104.0,0.0,0.0,1232.3999999999999
+9002,A1_actuated_degraded_40,local_10arm_benchmark,OFF,primary,A1_actuated (40% degraded),20.673724735322427,61.0,0.0,1.0,1244.3999999999999
+9002,A2_maxpressure,local_10arm_benchmark,OFF,supplementary,A2_maxpressure,10.3076181292189,39.0,0.0,0.0,1245.6
+9002,A3_ppo,local_10arm_benchmark,OFF,primary,A3_ppo (baseline PPO),11.35390549662488,27.0,0.0,1.0,1249.2
+9002,A5_maxpressure_evp,local_10arm_benchmark,ON,supplementary,A5_maxpressure_evp,10.515911282545805,37.0,0.0,0.0,1248.0
+9002,A6_ppo_evp,local_10arm_benchmark,ON,primary,A6_ppo_evp (baseline PPO + EVP),10.765670202507232,27.0,0.0,0.0,1246.8
+9002,Fixed_42s,member1_val_rerun,OFF,primary,Fixed 42s — EVP OFF,32.5,,,,
+9002,Fixed_42s,member1_val_rerun,ON,primary,Fixed 42s — EVP ON,33.1,,,,
+9002,GreenWave_v1.1,member1_val_rerun,OFF,primary,GreenWave_v1.1 — EVP OFF,17.0,,,,
+9002,GreenWave_v1.1,member1_val_rerun,ON,primary,GreenWave_v1.1 — EVP ON,16.7,,,,
+9002,GreenWave_v2,member1_val_rerun,OFF,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP OFF,9.4,,,,
+9002,GreenWave_v2,member1_val_rerun,ON,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP ON,9.8,,,,
+9002,pure_mp_2s,member1_val_rerun,OFF,primary,pure_mp_2s — EVP OFF,8.9,,,,
+9002,pure_mp_2s,member1_val_rerun,ON,primary,pure_mp_2s — EVP ON,9.4,,,,
+9003,A0_fixed,local_10arm_benchmark,OFF,supplementary,A0_fixed (30s),31.992634560906517,84.0,48.89,0.0,2109.6
+9003,A1_actuated,local_10arm_benchmark,OFF,primary,A1_actuated,69.41543700340522,261.0,320.99,6.0,2020.8
+9003,A1_actuated_degraded_40,local_10arm_benchmark,OFF,primary,A1_actuated (40% degraded),23.40225352112676,69.0,13.55,6.0,2109.6
+9003,A2_maxpressure,local_10arm_benchmark,OFF,supplementary,A2_maxpressure,14.457790368271954,49.0,7.29,0.0,2104.7999999999997
+9003,A3_ppo,local_10arm_benchmark,OFF,primary,A3_ppo (baseline PPO),14.99886685552408,40.0,32.03,1.0,2110.7999999999997
+9003,A5_maxpressure_evp,local_10arm_benchmark,ON,supplementary,A5_maxpressure_evp,14.457790368271954,49.0,7.29,0.0,2104.7999999999997
+9003,A6_ppo_evp,local_10arm_benchmark,ON,primary,A6_ppo_evp (baseline PPO + EVP),14.994334277620396,40.0,30.35,2.0,2104.7999999999997
+9003,Fixed_42s,member1_val_rerun,OFF,primary,Fixed 42s — EVP OFF,33.1,,,,
+9003,Fixed_42s,member1_val_rerun,ON,primary,Fixed 42s — EVP ON,35.0,,,,
+9003,GreenWave_v1.1,member1_val_rerun,OFF,primary,GreenWave_v1.1 — EVP OFF,18.7,,,,
+9003,GreenWave_v1.1,member1_val_rerun,ON,primary,GreenWave_v1.1 — EVP ON,19.1,,,,
+9003,GreenWave_v2,member1_val_rerun,OFF,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP OFF,11.2,,,,
+9003,GreenWave_v2,member1_val_rerun,ON,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP ON,11.2,,,,
+9003,pure_mp_2s,member1_val_rerun,OFF,primary,pure_mp_2s — EVP OFF,11.2,,,,
+9003,pure_mp_2s,member1_val_rerun,ON,primary,pure_mp_2s — EVP ON,11.0,,,,
+9004,A0_fixed,local_10arm_benchmark,OFF,supplementary,A0_fixed (30s),36.22182723071454,95.0,0.0,2.0,3387.6
+9004,A1_actuated,local_10arm_benchmark,OFF,primary,A1_actuated,337.0644257703081,997.0,0.0,6.0,2557.2
+9004,A1_actuated_degraded_40,local_10arm_benchmark,OFF,primary,A1_actuated (40% degraded),38.06772486772487,116.0,0.0,14.0,3392.3999999999996
+9004,A2_maxpressure,local_10arm_benchmark,OFF,supplementary,A2_maxpressure,21.401845935392263,63.0,0.0,4.0,3393.6
+9004,A3_ppo,local_10arm_benchmark,OFF,primary,A3_ppo (baseline PPO),19.718405126379494,58.0,0.0,25.0,3387.6
+9004,A5_maxpressure_evp,local_10arm_benchmark,ON,supplementary,A5_maxpressure_evp,22.15490960652251,64.0,0.0,6.0,3410.3999999999996
+9004,A6_ppo_evp,local_10arm_benchmark,ON,primary,A6_ppo_evp (baseline PPO + EVP),19.984692061231755,56.0,0.0,18.0,3376.7999999999997
+9004,Fixed_42s,member1_val_rerun,OFF,primary,Fixed 42s — EVP OFF,39.5,,,,
+9004,Fixed_42s,member1_val_rerun,ON,primary,Fixed 42s — EVP ON,40.8,,,,
+9004,GreenWave_v1.1,member1_val_rerun,OFF,primary,GreenWave_v1.1 — EVP OFF,25.4,,,,
+9004,GreenWave_v1.1,member1_val_rerun,ON,primary,GreenWave_v1.1 — EVP ON,26.1,,,,
+9004,GreenWave_v2,member1_val_rerun,OFF,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP OFF,18.2,,,,
+9004,GreenWave_v2,member1_val_rerun,ON,primary,GreenWave_v2 (Rung 1.5 ep10) — EVP ON,18.2,,,,
+9004,pure_mp_2s,member1_val_rerun,OFF,primary,pure_mp_2s — EVP OFF,18.7,,,,
+9004,pure_mp_2s,member1_val_rerun,ON,primary,pure_mp_2s — EVP ON,18.7,,,,

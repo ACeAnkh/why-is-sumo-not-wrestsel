@@ -1,0 +1,52 @@
+{
+  "violations": 67,
+  "checked": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8"
+  ],
+  "by_rule": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0,
+    "I8": 67
+  },
+  "details": [
+    "I8: collision at t=265 p32.4/p84.6 dv=8.91 m/s (avoidable)",
+    "I8: collision at t=267 p32.5/p32.4 dv=2.14 m/s (avoidable)",
+    "I8: collision at t=329 p50.3/p12.6 dv=5.46 m/s (avoidable)",
+    "I8: collision at t=494 p50.7/p8.5 dv=8.42 m/s (avoidable)",
+    "I8: collision at t=496 p50.8/p50.7 dv=3.11 m/s (avoidable)",
+    "I8: collision at t=498 p50.9/p50.8 dv=1.28 m/s (avoidable)",
+    "I8: collision at t=554 p10.13/p48.0 dv=7.54 m/s (avoidable)",
+    "I8: collision at t=556 p50.12/p48.0 dv=1.79 m/s (avoidable)",
+    "I8: collision at t=614 p10.15/p48.1 dv=8.76 m/s (avoidable)",
+    "I8: collision at t=719 b33.0/p60.5 dv=7.76 m/s (avoidable)",
+    "I8: collision at t=720 p60.6/p60.5 dv=1.09 m/s (avoidable)",
+    "I8: collision at t=784 p50.16/p12.12 dv=1.78 m/s (avoidable)",
+    "I8: collision at t=839 p50.17/p8.9 dv=9.22 m/s (avoidable)",
+    "I8: collision at t=842 p48.3/p48.2 dv=1.92 m/s (avoidable)",
+    "I8: collision at t=918 p10.32/p50.19 dv=8.62 m/s (avoidable)",
+    "I8: collision at t=974 p34.5/p52.20 dv=9.37 m/s (avoidable)",
+    "I8: collision at t=976 p50.20/p52.20 dv=2.56 m/s (avoidable)",
+    "I8: collision at t=1028 p4.26/p58.6 dv=13.25 m/s (avoidable)",
+    "I8: collision at t=1084 p4.27/p50.21 dv=7.96 m/s (avoidable)",
+    "I8: collision at t=1140 b3.0/p48.6 dv=10.42 m/s (avoidable)"
+  ],
+  "collision_detail": {
+    "n_collisions": 71,
+    "avoidable": 67,
+    "touch": 3,
+    "physics": 1,
+    "n_respawned": 0
+  }
+}

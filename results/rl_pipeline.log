@@ -1,0 +1,224 @@
+[2026-11-30 23:16:57] Pipeline start
+[2026-11-30 23:16:57] Stage 1: zero-shot smoke gate
+[2026-11-30 23:16:57] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\evaluate.py --routes C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\routes\normal_peak_100000.rou.xml --arm A3_ppo --model C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\best.pt --net C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member1_sim_shield\sumo_env\organic\organic2x2.net.xml --replay 0
+[2026-11-30 23:17:11] normal_peak      A3_ppo             seed 100000  wait  55.03  p95 204.0  amb  276.83  coll 75 (avoid 70)  viol 70  sup   0 lvl 0.34  77f547b26ad7ee5b
+
+[2026-11-30 23:17:11] Smoke A3_ppo: violations=70 avg_wait_s=55.03202160493827
+[2026-11-30 23:17:11] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\evaluate.py --routes C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\routes\normal_peak_100000.rou.xml --arm A6_ppo_evp --model C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\best.pt --net C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member1_sim_shield\sumo_env\organic\organic2x2.net.xml --replay 0
+[2026-11-30 23:17:25] normal_peak      A6_ppo_evp         seed 100000  wait  53.43  p95 196.0  amb 199.325  coll 76 (avoid 73)  viol 73  sup   0 lvl 0.34  febeaf4aa9897ac4
+
+[2026-11-30 23:17:25] Smoke A6_ppo_evp: violations=73 avg_wait_s=53.42576166602391
+[2026-11-30 23:17:25] Smoke gate failed -> purging smoke dirs and fine-tuning
+[2026-11-30 23:17:25] Stage 2: warm-start fine-tuning
+[2026-11-30 23:17:25] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\train_ppo.py --episodes 25 --seed 0 --routes C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\routes --init C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\best.pt --out C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\organic2x2_finetune --val-seeds 9000,9001,9002,9003,9004 --history C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\training_history_organic2x2.csv
+[2026-11-30 23:17:25] STDERR: Traceback (most recent call last):
+  File "C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\train_ppo.py", line 22, in <module>
+    from config import load_experiment  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'config'. Did you mean: 'iniconfig'?
+
+[2026-11-30 23:17:25] Re-smoke with organic2x2_best.pt
+[2026-11-30 23:17:25] Active model: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\best.pt
+[2026-11-30 23:17:25] Stage 3: full evaluation
+[2026-11-30 23:17:42] CELL: ('normal_peak', 100000, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:17:42] CELL: ('normal_peak', 100000, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:17:58] CELL: ('normal_peak', 100001, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:17:58] CELL: ('normal_peak', 100001, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:18:14] CELL: ('normal_peak', 100002, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:18:14] CELL: ('normal_peak', 100002, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:18:30] CELL: ('normal_peak', 100003, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:18:30] CELL: ('normal_peak', 100003, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:18:46] CELL: ('normal_peak', 100004, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:18:46] CELL: ('normal_peak', 100004, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:19:01] CELL: ('normal_peak', 100005, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:19:01] CELL: ('normal_peak', 100005, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:19:16] CELL: ('normal_peak', 100006, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:19:17] CELL: ('normal_peak', 100006, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:19:31] CELL: ('normal_peak', 100007, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:19:31] CELL: ('normal_peak', 100007, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:19:45] CELL: ('normal_peak', 100008, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:19:45] CELL: ('normal_peak', 100008, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:19:59] CELL: ('normal_peak', 100009, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:19:59] CELL: ('normal_peak', 100009, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:20:13] CELL: ('tidal_surge', 100000, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:20:13] CELL: ('tidal_surge', 100000, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:20:27] CELL: ('tidal_surge', 100001, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:20:27] CELL: ('tidal_surge', 100001, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:20:40] CELL: ('tidal_surge', 100002, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:20:41] CELL: ('tidal_surge', 100002, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:20:55] CELL: ('tidal_surge', 100003, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:20:55] CELL: ('tidal_surge', 100003, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:21:09] CELL: ('tidal_surge', 100004, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:21:09] CELL: ('tidal_surge', 100004, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:21:23] CELL: ('tidal_surge', 100005, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:21:23] CELL: ('tidal_surge', 100005, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:21:37] CELL: ('tidal_surge', 100006, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:21:37] CELL: ('tidal_surge', 100006, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:21:51] CELL: ('tidal_surge', 100007, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:21:51] CELL: ('tidal_surge', 100007, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:22:05] CELL: ('tidal_surge', 100008, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:22:05] CELL: ('tidal_surge', 100008, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:22:19] CELL: ('tidal_surge', 100009, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:22:19] CELL: ('tidal_surge', 100009, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:22:33] CELL: ('multi_emergency', 100000, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:22:33] CELL: ('multi_emergency', 100000, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:22:47] CELL: ('multi_emergency', 100001, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:22:47] CELL: ('multi_emergency', 100001, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:23:01] CELL: ('multi_emergency', 100002, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:23:01] CELL: ('multi_emergency', 100002, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:23:16] CELL: ('multi_emergency', 100003, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:23:16] CELL: ('multi_emergency', 100003, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:23:29] CELL: ('multi_emergency', 100004, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:23:30] CELL: ('multi_emergency', 100004, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:23:43] CELL: ('multi_emergency', 100005, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:23:44] CELL: ('multi_emergency', 100005, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:23:57] CELL: ('multi_emergency', 100006, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:23:57] CELL: ('multi_emergency', 100006, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:24:11] CELL: ('multi_emergency', 100007, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:24:11] CELL: ('multi_emergency', 100007, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:24:25] CELL: ('multi_emergency', 100008, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:24:25] CELL: ('multi_emergency', 100008, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:24:38] CELL: ('multi_emergency', 100009, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:24:39] CELL: ('multi_emergency', 100009, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:25:04] CELL: ('oversat', 100000, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:25:05] CELL: ('oversat', 100000, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:25:31] CELL: ('oversat', 100001, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:25:31] CELL: ('oversat', 100001, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:25:55] CELL: ('oversat', 100002, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:25:57] CELL: ('oversat', 100002, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:26:22] CELL: ('oversat', 100003, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:26:23] CELL: ('oversat', 100003, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:26:48] CELL: ('oversat', 100004, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:26:50] CELL: ('oversat', 100004, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:27:15] CELL: ('oversat', 100005, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:27:15] CELL: ('oversat', 100005, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:27:41] CELL: ('oversat', 100006, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:27:44] CELL: ('oversat', 100006, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:28:09] CELL: ('oversat', 100007, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:28:09] CELL: ('oversat', 100007, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:28:36] CELL: ('oversat', 100008, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:28:37] CELL: ('oversat', 100008, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:29:03] CELL: ('oversat', 100009, 'A3_ppo', 'done rc=0')
+[2026-11-30 23:29:04] CELL: ('oversat', 100009, 'A6_ppo_evp', 'done rc=0')
+[2026-11-30 23:29:04] Stage 4: tables + align + report
+[2026-11-30 23:29:04] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member1_sim_shield\sumo_env\make_tables.py
+[2026-11-30 23:29:05] 6.0 |
+| tidal_surge | A1_actuated_degraded_40 | mode | ambulance | 18 | 44.3 | 29.4 | 0.0 | 70.6 |
+| tidal_surge | A1_actuated_degraded_40 | mode | bus | 606 | 58.0 | 143.0 | 1.0 | 87.6 |
+| tidal_surge | A1_actuated_degraded_40 | mode | passenger | 24564 | 57.8 | 156.6 | 1.1 | 80.6 |
+| tidal_surge | A2_maxpressure | approach | bottom | 6281 | 14.0 | 43.8 | 0.5 | 27.7 |
+| tidal_surge | A2_maxpressure | approach | left | 6372 | 15.1 | 46.8 | 0.5 | 29.3 |
+| tidal_surge | A2_maxpressure | approach | right | 6228 | 15.0 | 47.0 | 0.5 | 28.7 |
+| tidal_surge | A2_maxpressure | approach | top | 6311 | 14.7 | 45.8 | 0.5 | 28.3 |
+| tidal_surge | A2_maxpressure | mode | ambulance | 18 | 14.7 | 11.4 | 0.0 | 33.5 |
+| tidal_surge | A2_maxpressure | mode | bus | 606 | 15.4 | 42.6 | 0.7 | 34.1 |
+| tidal_surge | A2_maxpressure | mode | passenger | 24568 | 14.7 | 46.3 | 0.5 | 28.4 |
+| tidal_surge | A3_ppo | approach | bottom | 6281 | 51.1 | 184.3 | 0.7 | 81.6 |
+| tidal_surge | A3_ppo | approach | left | 6279 | 62.5 | 229.4 | 7.3 | 99.0 |
+| tidal_surge | A3_ppo | approach | right | 5914 | 89.7 | 301.7 | 15.2 | 121.9 |
+| tidal_surge | A3_ppo | approach | top | 6310 | 48.7 | 212.4 | 14.5 | 81.3 |
+| tidal_surge | A3_ppo | mode | ambulance | 18 | 67.0 | 49.8 | 9.8 | 104.9 |
+| tidal_surge | A3_ppo | mode | bus | 590 | 61.1 | 224.4 | 10.4 | 100.4 |
+| tidal_surge | A3_ppo | mode | passenger | 24176 | 62.6 | 262.2 | 9.3 | 95.4 |
+| tidal_surge | A6_ppo_evp | approach | bottom | 6281 | 45.0 | 150.4 | 0.7 | 73.6 |
+| tidal_surge | A6_ppo_evp | approach | left | 6272 | 52.5 | 171.3 | 4.9 | 85.2 |
+| tidal_surge | A6_ppo_evp | approach | right | 5942 | 88.4 | 304.4 | 16.8 | 119.4 |
+| tidal_surge | A6_ppo_evp | approach | top | 6310 | 48.2 | 208.0 | 13.8 | 80.5 |
+| tidal_surge | A6_ppo_evp | mode | ambulance | 18 | 27.5 | 22.1 | 14.5 | 62.5 |
+| tidal_surge | A6_ppo_evp | mode | bus | 591 | 59.5 | 224.6 | 10.3 | 98.3 |
+| tidal_surge | A6_ppo_evp | mode | passenger | 24196 | 58.1 | 250.9 | 8.9 | 89.0 |
+
+[2026-11-30 23:29:05] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\skills\wfeo-align\scripts\align_check.py --as M1
+[2026-11-30 23:29:05] mergency\100001\A3_ppo=82; results\runs\multi_emergency\100001\A6_ppo_evp=79; results\runs\multi_emergency\100002\A3_ppo=106
+
+[MISSING]
+  M3   requirements_doc member3_web_writing/submission/REQUIREMENTS.md (due 2026-11-26)
+
+[DUE]
+  M1   invariant_tests  member1_sim_shield/tests/test_invariants.py (due 2026-11-30)
+
+[WARN]
+  M1   status_M1        status updated 3 day(s) ago
+  M2   status_M2        status updated 5 day(s) ago
+  M2   test-seed-leak   references to test seeds/split in member2_rl\rl_engine\run_rl_pipeline.py, member2_rl\tests\test_config.py, member2_rl\tests\test_env.py before Gate 2 (docs/05: never evaluate or tune on test)
+  M3   status_M3        status updated 5 day(s) ago
+
+[PENDING]
+  M1   fault_runs       results/runs/{scenario}/{seed}/{arm}/ - 0/20 runs (due 2026-12-07)
+  M1+M2 ablation_runs    200/280 runs; missing per arm: A4_fixed_evp x40, A5_maxpressure_evp x40 (due 2026-12-03)
+  M2   latency          results/tables/latency.json (due 2026-12-07)
+  M2   policy_export    member2_rl/rl_engine/models/policy.onnx (due 2026-12-03)
+  M2   training_history results/training_history.csv (due 2026-12-03)
+  M3   cost_model       member3_web_writing/submission/cost_model.csv (due 2026-12-07)
+  M3   dashboard_build  member3_web_writing/web_dashboard/dist/index.html (due 2026-12-07)
+  M3   feasibility      member3_web_writing/submission/feasibility_study.md (due 2026-12-07)
+  M3   team_photo       member3_web_writing/submission/team_photo.* (due 2026-12-10)
+  M3   technical_design member3_web_writing/submission/technical_design.md (due 2026-12-07)
+  M3   video            member3_web_writing/submission/video/final.* (due 2026-12-10)
+  M3   written_submission member3_web_writing/submission/written_submission.md (due 2026-12-10)
+
+[OK] 18 checks: baseline_runs, env_wrapper, equity_table, evp_api, faults_api, geometry, invariants_api, lock, net_2x2, params, policy_meta, replay_index, same-inputs, seed-ranges, sensing_api, summary_table, telemetry_schema, tier_api
+
+[2026-11-30 23:29:05] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\skills\wfeo-align\scripts\align_check.py --as M2
+[2026-11-30 23:29:06] invariants.py, member1_sim_shield/shield/sensing.py, member1_sim_shield/shield/tier_supervisor.py, results/tables/equity.csv
+
+[MISSING]
+  M3   requirements_doc member3_web_writing/submission/REQUIREMENTS.md (due 2026-11-26)
+
+[DUE]
+  M1   invariant_tests  member1_sim_shield/tests/test_invariants.py (due 2026-11-30)
+
+[WARN]
+  M1   status_M1        status updated 3 day(s) ago
+  M2   status_M2        status updated 5 day(s) ago
+  M2   test-seed-leak   references to test seeds/split in member2_rl\rl_engine\run_rl_pipeline.py, member2_rl\tests\test_config.py, member2_rl\tests\test_env.py before Gate 2 (docs/05: never evaluate or tune on test)
+  M3   status_M3        status updated 5 day(s) ago
+
+[PENDING]
+  M1   fault_runs       results/runs/{scenario}/{seed}/{arm}/ - 0/20 runs (due 2026-12-07)
+  M1+M2 ablation_runs    200/280 runs; missing per arm: A4_fixed_evp x40, A5_maxpressure_evp x40 (due 2026-12-03)
+  M2   latency          results/tables/latency.json (due 2026-12-07)
+  M2   policy_export    member2_rl/rl_engine/models/policy.onnx (due 2026-12-03)
+  M2   training_history results/training_history.csv (due 2026-12-03)
+  M3   cost_model       member3_web_writing/submission/cost_model.csv (due 2026-12-07)
+  M3   dashboard_build  member3_web_writing/web_dashboard/dist/index.html (due 2026-12-07)
+  M3   feasibility      member3_web_writing/submission/feasibility_study.md (due 2026-12-07)
+  M3   team_photo       member3_web_writing/submission/team_photo.* (due 2026-12-10)
+  M3   technical_design member3_web_writing/submission/technical_design.md (due 2026-12-07)
+  M3   video            member3_web_writing/submission/video/final.* (due 2026-12-10)
+  M3   written_submission member3_web_writing/submission/written_submission.md (due 2026-12-10)
+
+[OK] 18 checks: baseline_runs, env_wrapper, equity_table, evp_api, faults_api, geometry, invariants_api, lock, net_2x2, params, policy_meta, replay_index, same-inputs, seed-ranges, sensing_api, summary_table, telemetry_schema, tier_api
+
+[2026-11-30 23:29:06] Pipeline complete
+er1_sim_shield/shield/sensing.py, member1_sim_shield/shield/tier_supervisor.py, results/tables/equity.csv
+
+[MISSING]
+  M3   requirements_doc member3_web_writing/submission/REQUIREMENTS.md (due 2026-11-26)
+
+[DUE]
+  M1   invariant_tests  member1_sim_shield/tests/test_invariants.py (due 2026-11-30)
+
+[WARN]
+  M1   status_M1        status updated 3 day(s) ago
+  M2   status_M2        status updated 5 day(s) ago
+  M2   test-seed-leak   references to test seeds/split in member2_rl\rl_engine\run_rl_pipeline.py, member2_rl\tests\test_config.py, member2_rl\tests\test_env.py before Gate 2 (docs/05: never evaluate or tune on test)
+  M3   status_M3        status updated 5 day(s) ago
+
+[PENDING]
+  M1   fault_runs       results/runs/{scenario}/{seed}/{arm}/ - 0/20 runs (due 2026-12-07)
+  M1+M2 ablation_runs    200/280 runs; missing per arm: A4_fixed_evp x40, A5_maxpressure_evp x40 (due 2026-12-03)
+  M2   latency          results/tables/latency.json (due 2026-12-07)
+  M2   policy_export    member2_rl/rl_engine/models/policy.onnx (due 2026-12-03)
+  M2   training_history results/training_history.csv (due 2026-12-03)
+  M3   cost_model       member3_web_writing/submission/cost_model.csv (due 2026-12-07)
+  M3   dashboard_build  member3_web_writing/web_dashboard/dist/index.html (due 2026-12-07)
+  M3   feasibility      member3_web_writing/submission/feasibility_study.md (due 2026-12-07)
+  M3   team_photo       member3_web_writing/submission/team_photo.* (due 2026-12-10)
+  M3   technical_design member3_web_writing/submission/technical_design.md (due 2026-12-07)
+  M3   video            member3_web_writing/submission/video/final.* (due 2026-12-10)
+  M3   written_submission member3_web_writing/submission/written_submission.md (due 2026-12-10)
+
+[OK] 18 checks: baseline_runs, env_wrapper, equity_table, evp_api, faults_api, geometry, invariants_api, lock, net_2x2, params, policy_meta, replay_index, same-inputs, seed-ranges, sensing_api, summary_table, telemetry_schema, tier_api
+
+[2026-11-30 23:29:06] Pipeline complete

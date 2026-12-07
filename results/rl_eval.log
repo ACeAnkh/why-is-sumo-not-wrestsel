@@ -1,0 +1,27 @@
+[2026-12-01 20:06:10] Pipeline start (PID=21236)
+[2026-12-01 20:06:10] Running single stage 2: Export & Gate
+[2026-12-01 20:06:10] === Stage 2: Export ONNX + Full-Episode Gate (seed 100000) ===
+[2026-12-01 20:06:10] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\export_policy.py C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\organic2x2_best.pt
+[2026-12-01 20:06:19] {
+  "onnx": "C:\\Users\\REACTOR\\Downloads\\wfeo-traffic-agent-kit-v4\\wfeo-traffic-agent-kit-v4\\member2_rl\\rl_engine\\models\\policy.onnx",
+  "meta": "C:\\Users\\REACTOR\\Downloads\\wfeo-traffic-agent-kit-v4\\wfeo-traffic-agent-kit-v4\\member2_rl\\rl_engine\\models\\policy_meta.json",
+  "latency": {
+    "device": "laptop CPU (this machine), single thread",
+    "n": 2000,
+    "median_ms": 0.241,
+    "p99_ms": 0.76,
+    "junctions": 4,
+    "obs_dim": 20,
+    "note": "torch eager, batch 1, simulated obs"
+  }
+}
+
+[2026-12-01 20:06:19] STDERR: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\export_policy.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "val_score": meta.get("val_score"), "reward": "R1", "created_utc": datetime.datetime.utcnow().isoformat() + "Z",
+
+[2026-12-01 20:06:19] Exported ONNX to C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\policy.onnx
+[2026-12-01 20:06:19] RUN: C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\.venv\Scripts\python.exe C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\evaluate.py --routes C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\results\routes\normal_peak_100000.rou.xml --arm A3_ppo --model C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member2_rl\rl_engine\models\organic2x2_best.pt --net C:\Users\REACTOR\Downloads\wfeo-traffic-agent-kit-v4\wfeo-traffic-agent-kit-v4\member1_sim_shield\sumo_env\organic\organic2x2.net.xml --replay 0
+[2026-12-01 20:06:33] normal_peak      A3_ppo             seed 100000  wait  58.21  p95 239.0  amb 443.41999999999996  coll 49 (avoid 44)  viol 44  sup   0 lvl 0.36  4db065de98981b36
+
+[2026-12-01 20:06:33] Gate A3_ppo: violations=44 avg_wait_s=58.21
+[2026-12-01 20:06:33] HARD FAIL: A3_ppo has violations=44 on seed 100000
